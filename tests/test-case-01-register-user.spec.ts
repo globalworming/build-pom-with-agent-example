@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
-import { AccountInformationPage } from '../src/pom/automationexercise/account-information.page';
-import { HomePage } from '../src/pom/automationexercise/home.page';
-import { SignupLoginPage } from '../src/pom/automationexercise/signup-login.page';
+import { SignupLoginPage } from '../src/pom/automationexercise/signup-login.page.js';
+import { HomePage } from '../src/pom/automationexercise/home.page.js';
+import { AccountInformationPage } from '../src/pom/automationexercise/account-information.page.js';
 
 test.describe('Automation Exercise - Test Case 1', () => {
   test('Register User', async ({ page }) => {
