@@ -1,17 +1,31 @@
 import { Locator } from '@playwright/test';
 
-export async function highlight(locator: Locator, durationMs = 1500): Promise<void> {
-  await locator.evaluate((element, duration) => {
-    const html = element as HTMLElement;
-    const previousOutline = html.style.outline;
-    const previousTransition = html.style.transition;
+export async function highlight(locator: Locator): Promise<void> {
+  await locator.page().evaluate(() => {
+    if (document.getElementById('__pom_highlight_style__')) {
+      return;
+    }
 
-    html.style.transition = 'outline 120ms ease-in-out';
-    html.style.outline = '3px solid magenta';
+    const style = document.createElement('style');
+    style.id = '__pom_highlight_style__';
+    style.textContent = `
+      @keyframes pomHighlightPulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.72; }
+        100% { opacity: 1; }
+      }
 
-    setTimeout(() => {
-      html.style.outline = previousOutline;
-      html.style.transition = previousTransition;
-    }, duration as number);
-  }, durationMs);
+      .__pom_highlight__ {
+        outline: 3px solid rgba(255, 45, 85, 0.9) !important;
+        outline-offset: 2px !important;
+        animation: pomHighlightPulse .7s ease-in-out infinite !important;
+      }
+    `;
+
+    document.head.appendChild(style);
+  });
+
+  await locator.evaluate((element) => {
+    (element as HTMLElement).classList.add('__pom_highlight__');
+  });
 }

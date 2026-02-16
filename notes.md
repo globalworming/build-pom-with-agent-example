@@ -1,0 +1,64 @@
+that looks neat:
+
+```
+• I will inspect src/pom/home/home.page.ts, extract the target URL, then open it with Playwright MCP.
+
+• Explored
+  └ Read home.page.ts
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• Now opening the page URL from HomePage.goto() in the live browser.
+
+• Called playwright.browser_navigate({"url":"https://automationexercise.com/"})
+  └ ### Ran Playwright code
+    await page.goto('https://automationexercise.com/');
+    ```
+    ### Page
+    - Page URL: https://automationexercise.com/
+    - Page Title: Automation Exercise
+    - Console: 3 errors, 0 warnings
+    ### Snapshot
+    ```yaml
+    - generic [ref=e1]:
+      - banner [ref=e2]:
+        - generic [ref=e5]:
+          - link "Website for automation practice" [ref=e8] [cursor=pointer]:
+            - /url: /
+            - img "Website for automation practice" [ref=e9]
+          - list [ref=e12]:
+            - listitem [ref=e13]:
+              - link " Home" [ref=e14] [cursor=pointer]:
+                - /url: /
+                - generic [ref=e15]:...
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• Done. Opened the page from HomePage.goto() in browser: https://automationexercise.com/.
+
+  Consent dialog is visible and blocks interaction (button "Consent").
+  Say dismiss consent and I will click it, then we can highlight target elements for POM confirmation.
+```
+
+
+codex conf 
+``` 
+[mcp_servers]
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+env = {"PLAYWRIGHT_MCP_HEADLESS"="false"}
+env_vars = ["DISPLAY"]
+```
+
+and 
+
+```
+$ xhost +local:docker
+non-network local connections being added to access control list
+```
+
+to allow headed instance
+
+now lets interact and build
+
