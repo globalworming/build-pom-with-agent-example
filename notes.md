@@ -62,3 +62,8 @@ to allow headed instance
 
 now lets interact and build
 
+
+
+    check <https://automationexercise.com/test_cases>, click the first test case and suggest the next page to implement
+
+> Navigating to the Test Cases page, opening the first test case, then I’ll identify and recommend the next POM page to implement. Called playwright.browser_click .. Next page to implement: LoginPage at https://automationexercise.com/login.

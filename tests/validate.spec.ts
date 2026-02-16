@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { HomePage } from '../src/pom/home/home.page.js';
+import { HomePage } from '../src/pom/automationexercise/home.page.js';
 
 test('interactive validation: user is on homepage', async ({ page }) => {
   const homePage = new HomePage(page);
