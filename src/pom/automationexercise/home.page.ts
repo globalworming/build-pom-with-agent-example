@@ -1,8 +1,10 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { CatalogeComponent } from './components/cataloge.component.js';
+import { SiteHeaderComponent } from './components/site-header.component.js';
 
 export class HomePage {
   readonly page: Page;
-  readonly linkHome: Locator;
+  readonly siteHeader: SiteHeaderComponent;
   readonly linkSignupLogin: Locator;
   readonly linkDeleteAccount: Locator;
   readonly textLoggedInAs: Locator;
@@ -10,10 +12,12 @@ export class HomePage {
   readonly headingAccountDeleted: Locator;
   readonly buttonContinue: Locator;
   readonly headingAutomationExercise: Locator;
+  readonly cataloge: CatalogeComponent;
 
   constructor(page: Page) {
     this.page = page;
-    this.linkHome = page.getByRole('link', { name: /Home/i });
+    this.siteHeader = new SiteHeaderComponent(page);
+    this.cataloge = new CatalogeComponent(page);
     this.linkSignupLogin = page.getByRole('link', { name: /Signup \/ Login/i });
     this.linkDeleteAccount = page.getByRole('link', { name: /Delete Account/i });
     this.textLoggedInAs = page.locator('a').filter({ hasText: 'Logged in as' });
@@ -38,7 +42,7 @@ export class HomePage {
     await this.dismissConsentIfPresent();
     await expect(this.page).toHaveURL(/automationexercise\.com\/?$/);
     await expect(this.headingAutomationExercise).toBeVisible();
-    await expect(this.linkHome).toBeVisible();
+    await expect(this.siteHeader.linkHome).toBeVisible();
   }
 
   async verifyLoggedInAsVisible(): Promise<void> {

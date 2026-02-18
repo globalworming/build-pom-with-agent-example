@@ -20,15 +20,15 @@ test('products page POM', async ({ page }) => {
   });
 
   await test.step('Highlight first product card', async () => {
-    await productsPage.cardsProductItems.first().highlight();
+    await productsPage.cataloge.cardsProductItems.first().highlight();
   });
 
   await test.step('Highlight first view product link', async () => {
-    await productsPage.linksViewProductItems.first().highlight();
+    await productsPage.cataloge.linksViewProductItems.first().highlight();
   });
 
   await test.step('Highlight first add to cart trigger', async () => {
-    await productsPage.buttonsAddToCartItems.first().highlight();
+    await productsPage.cataloge.buttonsAddToCartItems.first().highlight();
   });
 
   await test.step('Highlight first brand link', async () => {
