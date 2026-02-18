@@ -1,10 +1,12 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { CatalogeComponent } from './components/cataloge.component.js';
 import { SiteHeaderComponent } from './components/site-header.component.js';
+import { Site } from './site.js';
 
 export class HomePage {
   readonly page: Page;
   readonly siteHeader: SiteHeaderComponent;
+  readonly site: Site;
   readonly linkSignupLogin: Locator;
   readonly linkDeleteAccount: Locator;
   readonly textLoggedInAs: Locator;
@@ -16,6 +18,7 @@ export class HomePage {
 
   constructor(page: Page) {
     this.page = page;
+    this.site = new Site(page);
     this.siteHeader = new SiteHeaderComponent(page);
     this.cataloge = new CatalogeComponent(page);
     this.linkSignupLogin = page.getByRole('link', { name: /Signup \/ Login/i });
@@ -29,17 +32,10 @@ export class HomePage {
 
   async goto(): Promise<void> {
     await this.page.goto('https://automationexercise.com/');
-  }
-
-  async dismissConsentIfPresent(): Promise<void> {
-    const consentButton = this.page.getByRole('button', { name: 'Consent' });
-    if (await consentButton.isVisible().catch(() => false)) {
-      await consentButton.click();
-    }
+    await this.site.dismissConsentIfPresent();
   }
 
   async presence(): Promise<void> {
-    await this.dismissConsentIfPresent();
     await expect(this.page).toHaveURL(/automationexercise\.com\/?$/);
     await expect(this.headingAutomationExercise).toBeVisible();
     await expect(this.siteHeader.linkHome).toBeVisible();

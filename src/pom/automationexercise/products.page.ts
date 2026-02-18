@@ -1,9 +1,11 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { CatalogeComponent } from './components/cataloge.component.js';
 import { SiteHeaderComponent } from './components/site-header.component.js';
+import { Site } from './site.js';
 
 export class ProductsPage {
   readonly page: Page;
+  readonly site: Site;
   readonly siteHeader: SiteHeaderComponent;
   readonly headingAllProducts: Locator;
   readonly textboxSearchProduct: Locator;
@@ -18,6 +20,7 @@ export class ProductsPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.site = new Site(page);
     this.siteHeader = new SiteHeaderComponent(page);
     this.headingAllProducts = page.getByRole('heading', { level: 2, name: 'All Products' });
     this.textboxSearchProduct = page.getByRole('textbox', { name: 'Search Product' });
@@ -33,6 +36,7 @@ export class ProductsPage {
 
   async goto(): Promise<void> {
     await this.page.goto('https://automationexercise.com/products');
+    await this.site.dismissConsentIfPresent();
   }
 
   async verifyPageVisible(): Promise<void> {

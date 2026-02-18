@@ -82,3 +82,20 @@ now lets interact and build
 >
 >• Ran ...
 > I inspected the live site with Playwright MCP and extracted the shared catalog area used by both Home and Products (.features_items containing .product-image-wrapper cards), then created and wired a shared component.
+
+    read ./src and ./tests, create dedicated AccountInformationPage pom spec.ts. the test setup will run goto on the signup/login page and `signupLoginPage.fillNewUserSignup`, test will check all POM locators on the account information page
+
+> • I’ll scan ./src and ./tests patterns first, then add AccountInformationPage POM plus a dedicated locator spec aligned with your existing setup.
+
+    > div class="fc-consent-root">…</div> subtree intercepts pointer events
+
+    after first page goto, we need to consent similar to tests/home-page-pom.spec.ts:32. in fact this function will be needed on every page. lets move it into a dedicated `site.ts` file that itself follows the POM pattern
+
+> • I’ll extract a reusable site-level consent POM and wire it into the account-information locator spec (matching the home-page pattern), so every test/page can call the same consent handler after first goto.
+
+
+
+
+in between, have playwright gui open and check the tests and steps make sense
+
+![alt text](image.png)
